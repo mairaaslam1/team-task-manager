@@ -1,0 +1,21 @@
+{
+  "name": "team-task-manager",
+  "version": "1.0.0",
+  "description": "Full-stack team task manager with auth, projects, RBAC, task assignment, and dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node server.js --seed"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "task-manager",
+    "full-stack",
+    "railway",
+    "rbac"
+  ],
+  "license": "MIT"
+}

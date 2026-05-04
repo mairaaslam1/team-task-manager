@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Teamwork illustration</title>
+  <desc id="desc">People helping each other cross between two blue cliffs above a handshake.</desc>
+  <rect width="900" height="520" fill="#eefbf8"/>
+  <path d="M492 0c52 57 109 79 172 67 92-17 159 20 236 111v342H0V0h492Z" fill="#cfe4fb"/>
+  <path d="M0 166 220 285 0 362V166Z" fill="#123c78"/>
+  <path d="M0 202 210 321 0 520V202Z" fill="#092c62"/>
+  <path d="M626 325c96 9 189 43 274 103v92H531c6-58 38-124 95-195Z" fill="#0f4588"/>
+  <path d="M704 359c60 11 126 37 196 79v82H644c5-50 25-104 60-161Z" fill="#0b3774"/>
+  <path d="M318 310c42-37 80-56 113-56 28 0 50 18 67 55 21 46 47 70 78 72 38 3 66-23 84-77l35 26c-24 79-67 117-129 113-56-4-97-38-122-103-8-20-21-29-40-25-17 3-38 17-63 42l-23-47Z" fill="#ffb17c"/>
+  <path d="M303 309c37-17 72-22 105-15 13 3 21 15 18 28-3 13-16 21-29 18-20-5-43-1-68 11l-26-42Z" fill="#ff9f67"/>
+  <path d="M248 302c21-20 45-32 74-36 13-2 25 7 27 21 1 13-8 25-22 27-19 2-35 10-49 23l-30-35Z" fill="#ffc297"/>
+  <path d="M211 323c18-22 41-36 70-43 13-3 26 5 29 18s-5 26-18 29c-18 4-32 13-44 27l-37-31Z" fill="#ffcda7"/>
+  <path d="M226 367c16-16 35-26 57-30 13-2 25 6 28 19 2 13-6 25-19 28-13 2-23 8-31 17l-35-34Z" fill="#ffbc8e"/>
+  <path d="M336 229c14 13 35 14 51 3l80 51" stroke="#294c7a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M477 282c35-27 67-39 98-34 28 5 55 29 82 73" stroke="#294c7a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M658 321c35-28 68-42 99-42 27 0 55 13 84 39" stroke="#294c7a" stroke-width="8" stroke-linecap="round"/>
+  <g>
+    <circle cx="273" cy="98" r="20" fill="#17233c"/>
+    <path d="M260 119h44c14 38 17 77 8 118l-45-3c-8-41-11-79-7-115Z" fill="#ffe4a9"/>
+    <path d="M260 119c-23 19-42 48-57 86l39 13c13-28 27-48 43-60l-25-39Z" fill="#ff9b69"/>
+    <path d="M310 122c26 21 50 56 70 106l-33 17c-17-40-36-69-58-87l21-36Z" fill="#ff9b69"/>
+    <path d="m276 234-20 81 35 3 22-81-37-3Z" fill="#3d4050"/>
+    <path d="m315 234 19 81 34-7-13-74h-40Z" fill="#31394a"/>
+    <path d="M260 74c13-17 36-17 51 1l-8 13c-13-8-26-8-38 1l-5-15Z" fill="#2d4c8b"/>
+    <circle cx="281" cy="102" r="15" fill="#ffb386"/>
+  </g>
+  <g>
+    <circle cx="500" cy="148" r="16" fill="#17233c"/>
+    <circle cx="503" cy="154" r="13" fill="#ffb386"/>
+    <path d="M486 172h41c18 33 24 69 18 108l-46 4c-16-37-21-75-13-112Z" fill="#fff3e5"/>
+    <path d="M488 179c-31 10-58 31-81 62l27 26c19-22 39-37 60-44l-6-44Z" fill="#ff8b72"/>
+    <path d="M527 178c21 20 41 47 60 81l-29 22c-17-28-34-48-52-62l21-41Z" fill="#ff8b72"/>
+    <path d="m500 282-14 93 38 2 17-95h-41Z" fill="#f08b8b"/>
+    <path d="m542 282 35 86 34-15-29-77-40 6Z" fill="#f08b8b"/>
+  </g>
+  <g>
+    <circle cx="651" cy="145" r="18" fill="#18223d"/>
+    <circle cx="653" cy="152" r="14" fill="#ffb386"/>
+    <path d="M632 172h42c29 26 43 62 43 108h-50c-28-29-40-65-35-108Z" fill="#4e91e2"/>
+    <path d="M675 176c32 11 59 32 80 63l-30 26c-18-23-39-38-63-46l13-43Z" fill="#4e91e2"/>
+    <path d="m666 280-7 88 39 2 10-91-42 1Z" fill="#274171"/>
+    <path d="m708 279 43 78 32-20-37-70-38 12Z" fill="#274171"/>
+    <path d="M638 126c18-15 40-12 54 8-19-5-36-4-51 5l-3-13Z" fill="#315f9f"/>
+  </g>
+  <g>
+    <circle cx="803" cy="183" r="17" fill="#17233c"/>
+    <circle cx="806" cy="189" r="13" fill="#ffb386"/>
+    <path d="M784 206h42c23 30 36 69 38 116l-45 5c-29-34-41-75-35-121Z" fill="#69afd0"/>
+    <path d="M786 209c-28 3-57 17-86 42l23 28c24-18 46-28 67-31l-4-39Z" fill="#69afd0"/>
+    <path d="m818 326-4 80 34 4 13-83-43-1Z" fill="#f08b8b"/>
+    <path d="m785 326-31 72 31 14 38-83-38-3Z" fill="#f08b8b"/>
+    <path d="M802 158c12-15 29-13 42 2-12 2-24 1-37-3l-5 1Z" fill="#2d4c8b"/>
+  </g>
+</svg>
