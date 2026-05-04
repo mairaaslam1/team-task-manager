@@ -213,6 +213,13 @@ p {
   gap: 8px;
 }
 
+.remembered-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
 .remembered-list button {
   display: flex;
   align-items: center;
@@ -236,6 +243,22 @@ p {
   display: block;
   margin-top: 2px;
   color: var(--muted);
+}
+
+.ghost-btn {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: white;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ghost-btn:hover {
+  border-color: #b9c7d4;
+  color: var(--ink);
 }
 
 .tabs {
@@ -264,6 +287,22 @@ p {
 form {
   display: grid;
   gap: 14px;
+}
+
+.remember-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: #fbfdff;
+  color: var(--ink);
+}
+
+.remember-toggle input {
+  width: auto;
+  margin: 0;
 }
 
 label {

@@ -1,8 +1,10 @@
 const state = {
   token: localStorage.getItem("ttm_token"),
-  user: JSON.parse(localStorage.getItem("ttm_user") || "null"),
-  rememberedUsers: JSON.parse(localStorage.getItem("ttm_remembered_users") || "[]"),
+  user: safeJsonParse(localStorage.getItem("ttm_user"), null),
+  rememberedUsers: normalizeRememberedUsers(safeJsonParse(localStorage.getItem("ttm_remembered_users"), [])),
   lastEmail: localStorage.getItem("ttm_last_email") || "",
+  lastPassword: localStorage.getItem("ttm_last_password") || "",
+  rememberPassword: localStorage.getItem("ttm_remember_password") === "true",
   view: "dashboard",
   data: { dashboard: null, projects: [], tasks: [], users: [] },
   notice: "",
@@ -32,7 +34,7 @@ async function request(path, options = {}) {
   return data;
 }
 
-function saveSession(user, token) {
+function saveSession(user, token, loginData = {}) {
   state.user = user;
   state.token = token;
   state.lastEmail = user.email;
@@ -41,7 +43,7 @@ function saveSession(user, token) {
   localStorage.setItem("ttm_user", JSON.stringify(user));
   localStorage.setItem("ttm_token", token);
   localStorage.setItem("ttm_last_email", user.email);
-  rememberUser(user);
+  updateRememberedUser(user, loginData.password || "", Boolean(loginData.rememberPassword));
 }
 
 function clearSession() {
@@ -53,9 +55,37 @@ function clearSession() {
   localStorage.removeItem("ttm_token");
 }
 
-function rememberUser(user) {
+function updateRememberedUser(user, password, rememberPassword) {
+  state.rememberPassword = rememberPassword;
+  state.lastPassword = rememberPassword ? password : "";
+  localStorage.setItem("ttm_remember_password", String(rememberPassword));
+  if (rememberPassword) {
+    localStorage.setItem("ttm_last_password", password);
+  } else {
+    localStorage.removeItem("ttm_last_password");
+  }
   const saved = state.rememberedUsers.filter((item) => item.email !== user.email);
-  state.rememberedUsers = [{ id: user.id, name: user.name, email: user.email, role: user.role }, ...saved].slice(0, 5);
+  state.rememberedUsers = [{
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    password: rememberPassword ? password : "",
+    rememberPassword
+  }, ...saved].slice(0, 5);
+  localStorage.setItem("ttm_remembered_users", JSON.stringify(state.rememberedUsers));
+}
+
+function removeRememberedUser(email) {
+  state.rememberedUsers = state.rememberedUsers.filter((item) => item.email !== email);
+  if (state.lastEmail === email) {
+    state.lastEmail = "";
+    state.lastPassword = "";
+    state.rememberPassword = false;
+    localStorage.removeItem("ttm_last_email");
+    localStorage.removeItem("ttm_last_password");
+    localStorage.setItem("ttm_remember_password", "false");
+  }
   localStorage.setItem("ttm_remembered_users", JSON.stringify(state.rememberedUsers));
 }
 
@@ -99,6 +129,7 @@ async function loadData() {
 function renderAuth(mode = "login") {
   const remembered = state.rememberedUsers;
   const emailValue = mode === "login" ? state.lastEmail : "";
+  const passwordValue = mode === "login" && state.rememberPassword ? state.lastPassword : "";
   app.innerHTML = `
     <section class="auth">
       <div class="auth-panel">
@@ -110,7 +141,15 @@ function renderAuth(mode = "login") {
           <div class="remembered">
             <span class="small">Remembered users</span>
             <div class="remembered-list">
-              ${remembered.map((user) => `<button type="button" data-remember-email="${escapeHtml(user.email)}"><span class="avatar">${initials(user.name)}</span><span>${escapeHtml(user.name)}<small>${escapeHtml(user.email)}</small></span></button>`).join("")}
+              ${remembered.map((user) => `
+                <div class="remembered-card">
+                  <button type="button" data-remember-email="${escapeHtml(user.email)}">
+                    <span class="avatar">${initials(user.name)}</span>
+                    <span>${escapeHtml(user.name)}<small>${escapeHtml(user.email)}${user.rememberPassword ? " - password saved" : ""}</small></span>
+                  </button>
+                  <button type="button" class="ghost-btn" data-forget-email="${escapeHtml(user.email)}">Forget</button>
+                </div>
+              `).join("")}
             </div>
           </div>
         ` : ""}
@@ -119,9 +158,15 @@ function renderAuth(mode = "login") {
           <button class="${mode === "signup" ? "active" : ""}" data-auth-tab="signup">Signup</button>
         </div>
         <form id="authForm">
-          ${mode === "signup" ? `<label>Name<input name="name" required placeholder="Your name"></label>` : ""}
-          <label>Email<input type="email" name="email" required placeholder="you@example.com" value="${escapeHtml(emailValue)}"></label>
-          <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+          ${mode === "signup" ? `<label>Name<input name="name" required placeholder="Your name" autocomplete="name"></label>` : ""}
+          <label>Email<input type="email" name="email" required placeholder="you@example.com" value="${escapeHtml(emailValue)}" autocomplete="username"></label>
+          <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters" value="${escapeHtml(passwordValue)}" autocomplete="${mode === "login" ? "current-password" : "new-password"}"></label>
+          ${mode === "login" ? `
+            <label class="remember-toggle">
+              <input type="checkbox" name="rememberPassword" ${state.rememberPassword ? "checked" : ""}>
+              <span>Remember password on this device</span>
+            </label>
+          ` : ""}
           ${state.error ? `<div class="error">${state.error}</div>` : ""}
           <button class="btn" type="submit">${mode === "login" ? "Login" : "Create account"}</button>
         </form>
@@ -141,10 +186,26 @@ function renderAuth(mode = "login") {
   `;
   document.querySelectorAll("[data-remember-email]").forEach((button) => {
     button.addEventListener("click", () => {
-      state.lastEmail = button.dataset.rememberEmail;
+      const user = state.rememberedUsers.find((item) => item.email === button.dataset.rememberEmail);
+      state.lastEmail = user?.email || "";
+      state.lastPassword = user?.rememberPassword ? user.password : "";
+      state.rememberPassword = Boolean(user?.rememberPassword);
       localStorage.setItem("ttm_last_email", state.lastEmail);
+      localStorage.setItem("ttm_remember_password", String(state.rememberPassword));
+      if (state.rememberPassword) {
+        localStorage.setItem("ttm_last_password", state.lastPassword);
+      } else {
+        localStorage.removeItem("ttm_last_password");
+      }
       renderAuth("login");
-      document.querySelector("input[name='password']").focus();
+      const nextField = state.lastPassword ? document.querySelector("button[type='submit']") : document.querySelector("input[name='password']");
+      nextField.focus();
+    });
+  });
+  document.querySelectorAll("[data-forget-email]").forEach((button) => {
+    button.addEventListener("click", () => {
+      removeRememberedUser(button.dataset.forgetEmail);
+      renderAuth("login");
     });
   });
   document.querySelectorAll("[data-auth-tab]").forEach((button) => {
@@ -159,7 +220,7 @@ function renderAuth(mode = "login") {
     setMessage("", "");
     try {
       const data = await request(`/api/auth/${mode}`, { method: "POST", body: JSON.stringify(form) });
-      saveSession(data.user, data.token);
+      saveSession(data.user, data.token, form);
       await loadData();
       renderApp();
     } catch (error) {
@@ -572,6 +633,29 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function safeJsonParse(value, fallback) {
+  try {
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function normalizeRememberedUsers(users) {
+  if (!Array.isArray(users)) return [];
+  return users
+    .filter((item) => item && item.email)
+    .map((item) => ({
+      id: item.id || "",
+      name: item.name || item.email,
+      email: item.email,
+      role: item.role || "member",
+      password: item.rememberPassword && typeof item.password === "string" ? item.password : "",
+      rememberPassword: Boolean(item.rememberPassword && item.password)
+    }))
+    .slice(0, 5);
+}
+
 function initials(name) {
   return String(name || "U")
     .split(" ")
@@ -592,7 +676,9 @@ function greeting() {
   if (!state.token) return renderAuth();
   try {
     await loadData();
-    rememberUser(state.user);
+    if (state.user) {
+      updateRememberedUser(state.user, state.lastPassword, state.rememberPassword);
+    }
     renderApp();
   } catch {
     clearSession();
